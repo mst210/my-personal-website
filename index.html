@@ -186,32 +186,35 @@ main .search{margin:28px 0;border:1px solid var(--line)}
 .slide.photo .w>img,.slide.photo .w>i{display:none}
 .slide.photo .w{justify-content:flex-start;text-shadow:0 2px 8px #000}
 .slide.photo a{text-shadow:none}
+#latestPostsTitle{margin-top:24px}
+#latestPosts .post-cover img{max-height:240px}
 </style>
 </head>
 
 <body>
 <div class="top"><div class="w"><div class="iran-clock" id="iran-clock" hidden><div class="iran-clock-inner" role="timer" aria-label="ساعت و تاریخ به وقت ایران"><span id="iran-time"></span><span id="iran-date"></span><span>به وقت ایران</span></div></div><a href="#site-footer-text">تماس و پیوندها</a></div></div>
 <header class="w bar"><div><h1 id="site-header-title">دکتر محمدصادق تاج</h1><span id="site-header-subtitle">دانشجوی پزشکی</span></div>
-<nav aria-label="منوی اصلی"><a href="about.html">بیوگرافی</a><a href="visit.html">ویزیت آنلاین</a><a href="products.html">محصولات پزشکی</a><a href="forum.html">تالار گفتگو</a><a class="login" href="panel.html">ورود / ثبت نام</a></nav></header>
-<section class="banner"><div class="slide"><div class="w"><div><h2>ویزیت آنلاین</h2><p>گفتگوی تصویری از راه دور</p><a href="visit.html">ورود به ویزیت</a></div><img
+<nav aria-label="منوی اصلی"><a href="about.html">بیوگرافی</a><a href="panel.html?tab=visit">ویزیت آنلاین</a><a href="products.html">محصولات پزشکی</a><a href="forum.html">تالار گفتگو</a><a class="login" href="panel.html">ورود / ثبت نام</a></nav></header>
+<section class="banner"><div class="slide"><div class="w"><div><h2>ویزیت آنلاین</h2><p>گفتگوی تصویری از راه دور</p><a href="panel.html?tab=visit">ورود به ویزیت</a></div><img
                 src="bg.jpg"
                 alt="دکتر محمدصادق تاج"
                 
                 loading="eager"
                 onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 150 150%22%3E%3Crect width=%22150%22 height=%22150%22 rx=%2275%22 fill=%22%230f172a%22/%3E%3Ccircle cx=%2275%22 cy=%2258%22 r=%2228%22 fill=%22%2314b8a6%22/%3E%3Cpath d=%22M25 138c0-30 22-46 50-46s50 16 50 46%22 fill=%22%2314b8a6%22/%3E%3C/svg%3E'"
             ></div></div><div class="slide" hidden><div class="w"><div><h2>مطالب و گفتگو</h2><p>پرسش و گفتگو در تالار سایت</p><a href="forum.html">رفتن به تالار</a></div><i class="fa-solid fa-comments"></i></div></div><div class="slide" hidden><div class="w"><div><h2>محصولات پزشکی</h2><p>موجودی و قیمت روز را ببینید</p><a href="products.html">مشاهده محصولات</a></div><i class="fa-solid fa-boxes-stacked"></i></div></div><div class="dots"><button type="button" aria-label="اسلاید 1" aria-current="true"></button><button type="button" aria-label="اسلاید 2" aria-current="false"></button><button type="button" aria-label="اسلاید 3" aria-current="false"></button></div></section>
-<main class="w"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="q" type="search" autocomplete="off" placeholder="جستجوی خدمات و مطالب" aria-label="جستجوی خدمات و مطالب"><div id="results" hidden></div></div><div class="duo"><a href="visit.html"><i class="fa-solid fa-video"></i>ویزیت آنلاین</a><a href="forum.html"><i class="fa-solid fa-comments"></i>پرسش در تالار گفتگو</a></div>
+<main class="w"><div class="section-title" id="latestPostsTitle" hidden><i class="fa-solid fa-newspaper"></i><h2>آخرین اخبار و مطالب</h2></div>
+<div id="latestPosts"></div>
+<div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="q" type="search" autocomplete="off" placeholder="جستجوی خدمات و مطالب" aria-label="جستجوی خدمات و مطالب"><div id="results" hidden></div></div><div class="duo"><a href="panel.html?tab=visit"><i class="fa-solid fa-video"></i>ویزیت آنلاین</a><a href="forum.html"><i class="fa-solid fa-comments"></i>پرسش در تالار گفتگو</a></div>
 <h2 class="head">دسته‌بندی خدمات</h2><div class="quick"><a href="products.html"><i class="fa-solid fa-pills"></i>محصولات پزشکی</a><a href="forum.html"><i class="fa-solid fa-comments"></i>تالار گفتگو</a><a href="about.html"><i class="fa-solid fa-user-doctor"></i>بیوگرافی</a><a href="panel.html"><i class="fa-solid fa-user-gear"></i>پنل کاربری</a></div>
 <div class="about"><h2>درباره محمدصادق تاج</h2><p>معرفی و فعالیت‌ها را در صفحه بیوگرافی بخوانید.</p><a class="post-link-btn" href="about.html">خواندن بیوگرافی</a></div>
 <div class="ticker-wrap"><div class="ticker-content-container"><div class="ticker-text" id="site-ticker">به وب‌سایت رسمی دکتر محمدصادق تاج خوش آمدید</div></div></div>
-<div class="section-title" id="latestPostsTitle" hidden><i class="fa-solid fa-newspaper"></i><h2>آخرین اخبار و مطالب</h2></div>
-<div id="latestPosts"></div>
+
 <div class="section-title"><i class="fa-solid fa-notes-medical"></i><h2>اطلاعات و خدمات پزشکی</h2></div>
 <article class="medical-post"><div class="post-header"><span class="post-tag" id="site-products-tag">تجهیزات و خدمات</span><span class="post-date" id="site-products-badge">پشتیبانی</span></div>
 <h2 class="post-title" id="site-products-title">فروش محصولات پزشکی</h2>
 <p class="post-content" id="site-products-body">برای اطلاع از موجودی محصولات و قیمت روز، می‌توانید از بخش محصولات پزشکی سایت بازدید کنید.</p>
 <a href="products.html" class="post-link-btn"><i class="fa-solid fa-store"></i><span id="site-products-button-text">مشاهده کاتالوگ و محصولات</span></a></article></main>
-<div class="foot"><div class="w"><nav><a href="about.html">بیوگرافی</a><a href="visit.html">ویزیت آنلاین</a><a href="products.html">محصولات پزشکی</a><a href="forum.html">تالار گفتگو</a><a href="https://instagram.com/mst_2102">اینستاگرام</a><a href="https://t.me/mst_2102">تلگرام</a></nav>
+<div class="foot"><div class="w"><nav><a href="about.html">بیوگرافی</a><a href="panel.html?tab=visit">ویزیت آنلاین</a><a href="products.html">محصولات پزشکی</a><a href="forum.html">تالار گفتگو</a><a href="https://instagram.com/mst_2102">اینستاگرام</a><a href="https://t.me/mst_2102">تلگرام</a></nav>
 <footer id="site-footer-text">© کلیه حقوق برای دکتر محمدصادق تاج محفوظ است.</footer></div></div>
 <script>
 (function(){
