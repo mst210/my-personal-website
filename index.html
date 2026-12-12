@@ -97,200 +97,392 @@
     </script>
 
     <style>
-:root{--navy:#10233d;--red:#c81e36;--line:#dbe2ea;--muted:#526070}
+:root{--ink:#0f172a;--teal:#0f766e;--mint:#e6f4f1;--bg:#fff;--line:#dbe4e8;--sun:#f4b740}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#f8fafc;color:var(--navy);overflow-x:hidden}
+body{font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.9}
 a{color:inherit;text-decoration:none}
-a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:40px 20px}
-.site-head{background:var(--navy);color:#fff}
-.bar{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.brand h1{font-size:18px;font-weight:800}
-.brand span{display:block;font-size:12px;color:#c6d3e6}
-.bar nav{display:flex;flex-wrap:wrap;gap:0 20px;font-size:14px}
-.bar nav a{min-height:44px;display:flex;align-items:center}
-.hero{max-width:1120px;margin:0 auto;padding:32px 20px 12px;display:flex;flex-wrap:wrap;gap:32px;align-items:center}
-.hero-text{flex:999 1 320px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
-.hero h2{font-size:clamp(32px,6vw,48px);font-weight:900;line-height:1.5}
-.hero p{font-size:16px;line-height:2;color:#c6d3e6}
-.hero img{flex:1 1 240px;width:100%;max-width:320px;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:24px;margin:0 auto}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{min-height:50px;padding:0 24px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;border:2px solid transparent}
-.btn-red{background:var(--red);color:#fff}
-.btn-line{border-color:#fff}
-.btn-white{background:#fff;color:#8f1024}
-.iran-clock{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:#c6d3e6}
-#iran-time{direction:ltr;font-variant-numeric:tabular-nums;color:#fff;font-weight:700}
-.ecg{display:block;width:100%;height:100px}
-.ecg path{stroke-dasharray:100;animation:draw 3s linear infinite}
-@keyframes draw{from{stroke-dashoffset:100}60%,to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.ecg path{animation:none}}
-.title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
-.title h2{font-size:26px;font-weight:900}
-.title a{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--red)}
-.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
-.grid.small{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.pic{height:160px;background:#eef2f7;display:flex;align-items:center;justify-content:center;font-size:30px;color:#8aa3bd;overflow:hidden}
-.pic img{width:100%;height:100%;object-fit:cover}
-.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.body strong{font-size:16px;line-height:1.8}
-.tag{font-size:12px;font-weight:700;color:var(--red)}
-.meta{font-size:12px;color:var(--muted)}
-.order{margin-top:auto;min-height:44px;border-radius:10px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.band{background:#eef2f7}
-.lead{line-height:2;color:var(--muted);margin-bottom:18px}
-.two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-.topic{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-top:1px solid var(--line)}
-.topic div{display:flex;flex-direction:column;gap:4px}
-.panel{background:var(--red);color:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
-.panel p{line-height:2}
-footer{background:var(--navy);color:#c6d3e6;padding:28px 20px;text-align:center;font-size:13px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.w{max-width:1140px;margin:auto;padding:0 20px}
+.top{background:var(--ink);color:#fff;font-size:13px}
+.top .w,.bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding-block:8px}
+.iran-clock-inner{display:flex;gap:8px}
+header h1{font-size:20px;color:var(--teal);line-height:1.6}
+header span{font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;font-weight:600;font-size:15px}
+nav .login{background:var(--teal);color:#fff;border-radius:99px;padding:6px 20px}
+.hero{background:var(--mint)}
+.hero .w{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding-block:56px 84px}
+.hero h2{font-size:clamp(28px,4.5vw,48px);font-weight:800;line-height:1.5;margin-bottom:20px}
+.hero img{width:100%;max-width:360px;aspect-ratio:4/5;object-fit:cover;border-radius:180px 180px 16px 16px;justify-self:center}
+.search{position:relative;background:#fff;border-radius:99px;display:flex;align-items:center;gap:12px;padding:6px 22px;box-shadow:0 8px 28px #0f766e2b}
+.search input{border:0;font:inherit;width:100%;padding:10px 0;outline:0;background:none}
+.search:focus-within{outline:3px solid var(--teal)}
+#results{position:absolute;top:110%;inset-inline:0;background:#fff;border-radius:14px;box-shadow:0 10px 30px #0f172a26;z-index:5;max-height:260px;overflow:auto}
+#results a,#results p{display:block;padding:10px 22px}
+#results a:hover{background:var(--mint)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-44px;position:relative}
+.quick a{background:#fff;border:1px solid var(--line);border-bottom:4px solid var(--teal);border-radius:14px;padding:20px;text-align:center;font-weight:700}
+.quick a:hover{background:var(--teal);color:#fff}
+.quick i{display:block;font-size:28px;margin-bottom:8px}
+.ticker-wrap{margin-top:24px}
+.ticker-content-container{overflow:hidden;white-space:nowrap;background:#fff7e6;border-radius:8px;padding:6px 0}
+.ticker-text{display:inline-block;padding-right:100%;animation:m 20s linear infinite}
+.ticker-text:hover{animation-play-state:paused}
+@keyframes m{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){.ticker-text{animation:none;padding:0 16px;white-space:normal}}
+.section-title{display:flex;gap:10px;align-items:center;margin:48px 0 18px;color:var(--teal)}
+.medical-post{border:1px solid var(--line);border-radius:16px;padding:28px}
+.post-cover img{width:100%;max-height:340px;object-fit:cover;border-radius:10px}
+.post-header,.news-slider-head{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:8px}
+.post-tag,.news-card-tag,.post-featured-badge{color:var(--teal);font-weight:700;font-size:13px}
+.post-title{font-size:22px}
+.post-link-btn{display:inline-flex;gap:8px;align-items:center;margin-top:14px;border:2px solid var(--teal);color:var(--teal);border-radius:99px;padding:6px 22px;font-weight:700}
+.news-slider-wrap{margin-top:24px}
+.news-arrow{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;margin-inline-start:6px}
+.news-slider{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.news-card{flex:0 0 260px;border:1px solid var(--line);border-radius:14px;overflow:hidden;scroll-snap-align:start}
+.news-card-img{height:140px;background:var(--mint);display:grid;place-items:center;font-size:32px;color:var(--teal)}
+.news-card-img img{width:100%;height:100%;object-fit:cover}
+.news-card-body{padding:12px 16px}
+.news-card-title{font-weight:700}
+.news-card-date{font-size:12px;color:#64748b}
+.band{background:var(--teal);color:#fff;margin-top:56px}
+.band .w{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;padding-block:36px}
+.band a{background:#fff;color:var(--teal);border-radius:99px;padding:8px 28px;font-weight:700}
+.foot{background:var(--ink);color:#cbd5e1;padding:36px 0;font-size:14px}
+.foot nav{margin-bottom:18px;font-weight:400}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr;padding-block:32px 72px}.hero img{max-width:220px;order:-1}.quick{grid-template-columns:1fr 1fr}}
+
+/* layout 2 */
+.top{background:#083b37}
+header.bar{padding-block:16px}
+.hero{background:var(--ink);color:#fff}
+.hero .w{gap:0;grid-template-columns:1.2fr 1fr;padding-block:0;align-items:stretch}
+.hero .w>div{align-self:center;padding:56px 0 96px}
+.hero h2{margin-bottom:8px}
+.hero img{max-width:none;width:100%;height:100%;max-height:460px;aspect-ratio:auto;border-radius:0;object-position:top}
+.finder{margin-top:-52px;position:relative;background:#fff;border-radius:12px;box-shadow:0 12px 34px #0f172a26;padding:0 20px 20px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs button{font:inherit;font-weight:700;background:none;border:0;border-bottom:4px solid transparent;padding:14px 0;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--sun);color:var(--teal)}
+.finder .search{border:1px solid var(--line);border-radius:8px;box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips a{border:1px solid var(--teal);border-radius:8px;padding:8px 18px}
+.head{font-size:28px;margin:56px 0 20px;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cards>div{background:var(--mint);border-radius:12px;padding:26px;display:flex;flex-direction:column;align-items:start}
+.cards i{font-size:30px;color:var(--teal);margin-bottom:12px}
+.cards p{flex:1}
+.cards a{margin-top:14px;background:var(--teal);color:#fff;border-radius:8px;padding:8px 20px;font-weight:700}
+.medical-post{border-radius:12px}
+article.feature{margin-top:48px;border:0;border-inline-start:8px solid var(--sun);background:#f4f7f8}
+.news-slider{display:grid;grid-template-columns:repeat(3,1fr);overflow:visible}
+.news-arrow{display:none}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}.hero img{max-width:none;max-height:340px;order:-1}.hero .w>div{padding:28px 0 80px}.cards,.news-slider{grid-template-columns:1fr}}
 </style>
 </head>
 
 <body>
-<header class="site-head">
-  <div class="bar">
-    <div class="brand"><h1 id="site-header-title">محمدصادق تاج</h1><span id="site-header-subtitle">اخبار و محصولات پزشکی</span></div>
-    <nav aria-label="منوی اصلی">
-      <a href="#news">اخبار پزشکی</a>
-      <a href="products.html">محصولات</a>
-      <a href="forum.html">تالار گفتگو</a>
-      <a href="panel.html">پنل سفارش</a>
-    </nav>
-  </div>
-  <div class="hero">
-    <div class="hero-text">
-      <h2>سلامت شما،<br>ضربان کار ماست</h2>
-      <p id="site-ticker">به وب‌سایت رسمی محمدصادق تاج خوش آمدید</p>
-      <div class="actions">
-        <a class="btn btn-red" href="products.html">ثبت سفارش</a>
-        <a class="btn btn-line" href="forum.html">ورود به تالار</a>
-      </div>
-      <div class="iran-clock" id="iran-clock" hidden><span id="iran-time">--:--:--</span><span id="iran-date"></span><span>به وقت ایران</span></div>
-    </div>
-    <img src="bg.jpg" alt="محمدصادق تاج">
-  </div>
-  <svg class="ecg" aria-hidden="true" viewBox="0 0 1280 110" preserveAspectRatio="xMidYMid slice"><path pathLength="100" d="M0 60H470L495 42L520 60H565L590 105L625 6L660 92L685 60H750Q780 28 815 60H1280" fill="none" stroke="#ff4d63" stroke-width="4" stroke-linejoin="round"/></svg>
-</header>
-
-<main>
-  <section class="wrap" id="news" aria-labelledby="newsH">
-    <div class="title"><h2 id="newsH">اخبار روز پزشکی</h2></div>
-    <p class="lead" id="newsStatus">در حال دریافت خبرها…</p>
-    <div class="grid" id="latestPosts"></div>
-  </section>
-
-  <div class="band">
-    <section class="wrap">
-      <div class="title"><h2 id="site-products-title">محصولات پزشکی</h2><a href="products.html"><span id="site-products-button-text">همه محصولات</span>&nbsp;←</a></div>
-      <p class="lead" id="site-products-body">برای اطلاع از موجودی محصولات و قیمت روز، از بخش محصولات پزشکی سایت بازدید کنید.</p>
-      <div class="grid small" id="homeProducts"></div>
-    </section>
-  </div>
-
-  <section class="wrap">
-    <div class="two">
-      <div>
-        <div class="title"><h2>تالار گفتگو</h2><a href="forum.html">همه گفتگوها ←</a></div>
-        <p class="lead" id="forumStatus">پرسش‌ها و گفتگوها را در تالار ببینید.</p>
-        <div id="homeForum"></div>
-      </div>
-      <div class="panel">
-        <h2>پنل سفارش‌ها</h2>
-        <p>وارد شوید و سفارش‌های خود را پیگیری کنید.</p>
-        <a class="btn btn-white" href="panel.html">ورود / ثبت نام</a>
-      </div>
-    </div>
-  </section>
+<div class="top"><div class="w"><div class="iran-clock" id="iran-clock" hidden><div class="iran-clock-inner" role="timer" aria-label="ساعت و تاریخ به وقت ایران"><span id="iran-time"></span><span id="iran-date"></span><span>به وقت ایران</span></div></div><a href="#site-footer-text">تماس و پیوندها</a></div></div>
+<header class="w bar"><div><h1 id="site-header-title">دکتر محمدصادق تاج</h1><span id="site-header-subtitle">دانشجوی پزشکی</span></div>
+<nav aria-label="منوی اصلی"><a href="about.html">بیوگرافی</a><a href="visit.html">ویزیت آنلاین</a><a href="products.html">محصولات پزشکی</a><a href="forum.html">تالار گفتگو</a><a class="login" href="panel.html">ورود / ثبت نام</a></nav></header>
+<section class="hero"><div class="w"><div><h2>امروز دنبال چه چیزی هستید؟</h2><p>ویزیت آنلاین، مطالب پزشکی، تالار گفتگو و محصولات در یک جا.</p>
+</div>
+<img
+                src="bg.jpg"
+                alt="دکتر محمدصادق تاج"
+                
+                loading="eager"
+                onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 150 150%22%3E%3Crect width=%22150%22 height=%22150%22 rx=%2275%22 fill=%22%230f172a%22/%3E%3Ccircle cx=%2275%22 cy=%2258%22 r=%2228%22 fill=%22%2314b8a6%22/%3E%3Cpath d=%22M25 138c0-30 22-46 50-46s50 16 50 46%22 fill=%22%2314b8a6%22/%3E%3C/svg%3E'"
+            ></div></section>
+<main class="w"><div class="finder"><div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true">جستجو در سایت</button><button type="button" role="tab" aria-selected="false">دسترسی سریع</button></div><div class="pane"><div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="q" type="search" autocomplete="off" placeholder="جستجوی خدمات و مطالب" aria-label="جستجوی خدمات و مطالب"><div id="results" hidden></div></div></div><div class="pane chips" hidden><a href="visit.html">ویزیت آنلاین</a><a href="panel.html">پنل کاربری</a><a href="products.html">محصولات</a><a href="forum.html">تالار گفتگو</a></div></div>
+<h2 class="head">خدمات سایت</h2><div class="cards"><div><i class="fa-solid fa-video"></i><h3>ویزیت آنلاین</h3><p>گفتگوی تصویری از راه دور.</p><a href="visit.html">ورود به ویزیت</a></div><div><i class="fa-solid fa-comments"></i><h3>تالار گفتگو</h3><p>پرسش و گفتگو با دیگر کاربران.</p><a href="forum.html">رفتن به تالار</a></div><div><i class="fa-solid fa-user-doctor"></i><h3>بیوگرافی</h3><p>آشنایی با محمدصادق تاج و فعالیت‌هایش.</p><a href="about.html">خواندن بیوگرافی</a></div></div>
+<div class="ticker-wrap"><div class="ticker-content-container"><div class="ticker-text" id="site-ticker">به وب‌سایت رسمی دکتر محمدصادق تاج خوش آمدید</div></div></div>
+<article class="medical-post feature"><div class="post-header"><span class="post-tag" id="site-products-tag">تجهیزات و خدمات</span><span class="post-date" id="site-products-badge">پشتیبانی</span></div>
+<h2 class="post-title" id="site-products-title">فروش محصولات پزشکی</h2>
+<p class="post-content" id="site-products-body">برای اطلاع از موجودی محصولات و قیمت روز، می‌توانید از بخش محصولات پزشکی سایت بازدید کنید.</p>
+<a href="products.html" class="post-link-btn"><i class="fa-solid fa-store"></i><span id="site-products-button-text">مشاهده کاتالوگ و محصولات</span></a></article>
+<div class="section-title" id="latestPostsTitle" hidden><i class="fa-solid fa-newspaper"></i><h2>آخرین اخبار و مطالب</h2></div>
+<div id="latestPosts"></div>
 </main>
-
-<footer id="site-footer-text">© کلیه حقوق برای محمدصادق تاج محفوظ است.</footer>
-
+<section class="band"><div class="w"><div><h2>پنل اختصاصی شما</h2><p>برای استفاده از امکانات کاربری وارد حساب خود شوید.</p></div><a href="panel.html">ورود به پنل</a></div></section>
+<div class="foot"><div class="w"><nav><a href="about.html">بیوگرافی</a><a href="visit.html">ویزیت آنلاین</a><a href="products.html">محصولات پزشکی</a><a href="forum.html">تالار گفتگو</a><a href="https://instagram.com/mst_2102">اینستاگرام</a><a href="https://t.me/mst_2102">تلگرام</a></nav>
+<footer id="site-footer-text">© کلیه حقوق برای دکتر محمدصادق تاج محفوظ است.</footer></div></div>
 <script>
-(function () {
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text !== undefined) n.textContent = text;
-    return n;
-  }
-  function getList(url, key) {
-    return fetch(url)
-      .then(function (r) { return r.ok ? r.json() : {}; })
-      .then(function (d) { return (d && d[key]) || []; })
-      .catch(function () { return []; });
-  }
-  function date(v) {
-    return v ? new Date(v).toLocaleDateString("fa-IR", { year: "numeric", month: "long", day: "numeric" }) : "";
-  }
-  function picture(url, alt) {
-    var box = el("div", "pic");
-    box.innerHTML = '<i class="fa-solid fa-heart-pulse"></i>';
-    if (/^https:\/\//i.test(String(url || ""))) {
-      var img = el("img");
-      img.alt = alt || "";
-      img.loading = "lazy";
-      img.referrerPolicy = "no-referrer";
-      img.onload = function () { box.innerHTML = ""; box.appendChild(img); };
-      img.loading = "eager";
-      img.src = url;
-    }
-    return box;
-  }
-
-  Promise.all([getList("/api/public/posts?type=news", "posts"), getList("/api/public/posts?type=article", "posts")]).then(function (r) {
-    var posts = r[0].concat(r[1]).sort(function (a, b) {
-      return new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0);
-    }).slice(0, 6);
-    var status = document.getElementById("newsStatus");
-    if (!posts.length) { status.textContent = "هنوز خبری منتشر نشده است."; return; }
-    status.hidden = true;
-    posts.forEach(function (p) {
-      var card = el("a", "card");
-      card.href = "post.html?id=" + encodeURIComponent(p.id);
-      var body = el("div", "body");
-      body.appendChild(el("span", "tag", p.category || (p.type === "news" ? "خبر" : "مطلب پزشکی")));
-      body.appendChild(el("strong", "", p.title || ""));
-      body.appendChild(el("span", "meta", date(p.publishedAt)));
-      card.appendChild(picture(p.imageUrl, p.title));
-      card.appendChild(body);
-      document.getElementById("latestPosts").appendChild(card);
-    });
-  });
-
-  getList("/api/public/products", "products").then(function (products) {
-    products.slice(0, 4).forEach(function (p) {
-      var card = el("a", "card");
-      card.href = "products.html";
-      var body = el("div", "body");
-      body.appendChild(el("strong", "", p.title || "محصول پزشکی"));
-      if (typeof p.price === "number" && p.price > 0) body.appendChild(el("span", "meta", p.price.toLocaleString("fa-IR") + " تومان"));
-      body.appendChild(el("span", "order", "مشاهده و سفارش"));
-      card.appendChild(picture(p.imageUrl, p.title));
-      card.appendChild(body);
-      document.getElementById("homeProducts").appendChild(card);
-    });
-  });
-
-  getList("/api/public/forum", "questions").then(function (list) {
-    if (!list.length) return;
-    document.getElementById("forumStatus").hidden = true;
-    list.slice().sort(function (a, b) { return new Date(b.createdAt || 0) - new Date(a.createdAt || 0); }).slice(0, 3).forEach(function (q) {
-      var row = el("a", "topic");
-      row.href = "forum.html?id=" + encodeURIComponent(q.id);
-      var text = el("div");
-      text.appendChild(el("strong", "", q.title || ""));
-      text.appendChild(el("span", "meta", (q.answerCount || 0).toLocaleString("fa-IR") + " پاسخ · " + date(q.createdAt)));
-      row.appendChild(text);
-      row.appendChild(el("span", "tag", "←"));
-      document.getElementById("homeForum").appendChild(row);
-    });
-  });
+(function(){
+var tabs=document.querySelectorAll('.tabs button'),panes=document.querySelectorAll('.pane');
+tabs.forEach(function(t,i){t.onclick=function(){tabs.forEach(function(x,k){x.setAttribute('aria-selected',k===i);panes[k].hidden=k!==i;});};});
+var q=document.getElementById('q'),r=document.getElementById('results');
+function show(){
+var v=q.value.trim();r.textContent='';r.hidden=!v;if(!v)return;
+document.querySelectorAll('header nav a, a.news-card, #latestPosts .medical-post').forEach(function(el){
+var link=el.matches('a')?el:el.querySelector('.post-link-btn');
+var name=(el.querySelector('.post-title,.news-card-title')||el).textContent;
+if(!link||name.indexOf(v)<0)return;
+var a=document.createElement('a');a.href=link.href;a.textContent=name;r.appendChild(a);
+});
+if(!r.children.length){var p=document.createElement('p');p.textContent='موردی پیدا نشد. عبارت دیگری بنویسید.';r.appendChild(p);}
+}
+q.addEventListener('input',show);
+q.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=r.querySelector('a');if(a)location.href=a.href;}if(e.key==='Escape')r.hidden=true;});
 })();
 </script>
+<!-- Latest news & articles from the API -->
+    <script type="text/javascript">
+
+        (function () {
+
+            var API_BASE = "/api";
+            var MAX_POSTS = 7; /* ۱ خبر شاخص + ۶ کارت اسلایدر */
+
+            function formatDate(value) {
+                if (!value) return "";
+                try {
+                    return new Date(value).toLocaleDateString("fa-IR", {
+                        year: "numeric", month: "long", day: "numeric"
+                    });
+                } catch (e) {
+                    return "";
+                }
+            }
+
+            function typeLabel(type) {
+                return type === "news" ? "خبر" : "مطلب پزشکی";
+            }
+
+            function fetchPosts(type) {
+                return fetch(API_BASE + "/public/posts?type=" + encodeURIComponent(type))
+                    .then(function (response) {
+                        if (!response.ok) return { posts: [] };
+                        return response.json();
+                    })
+                    .then(function (result) {
+                        return (result && result.posts) || [];
+                    })
+                    .catch(function () {
+                        return [];
+                    });
+            }
+
+            function excerptOf(post) {
+                var text = (post.summary || "").trim();
+
+                if (!text) {
+                    var firstParagraph = String(post.body || "")
+                        .split(/\n\s*\n/)
+                        .map(function (part) { return part.trim(); })
+                        .filter(Boolean)[0] || "";
+                    text = firstParagraph;
+                }
+
+                var LIMIT = 160;
+                if (text.length > LIMIT) {
+                    text = text.slice(0, LIMIT).trim() + "…";
+                }
+
+                return text;
+            }
+
+            function buildPostArticle(post) {
+                var article = document.createElement("article");
+                article.className = "medical-post";
+
+                /* cover image (only https links; removed if it fails to load) */
+                if (/^https:\/\//i.test(String(post.imageUrl || ""))) {
+                    var cover = document.createElement("div");
+                    cover.className = "post-cover";
+
+                    var coverImg = document.createElement("img");
+                    coverImg.alt = post.title || "";
+                    coverImg.loading = "lazy";
+                    coverImg.referrerPolicy = "no-referrer";
+                    coverImg.addEventListener("error", function () {
+                        if (cover.parentNode) cover.parentNode.removeChild(cover);
+                    });
+                    coverImg.src = post.imageUrl;
+
+                    cover.appendChild(coverImg);
+                    article.appendChild(cover);
+                }
+
+                var header = document.createElement("div");
+                header.className = "post-header";
+
+                var tag = document.createElement("span");
+                tag.className = "post-tag";
+                tag.textContent = post.category || typeLabel(post.type);
+
+                var date = document.createElement("span");
+                date.className = "post-date";
+                date.textContent = formatDate(post.publishedAt);
+
+                header.appendChild(tag);
+                header.appendChild(date);
+
+                var title = document.createElement("h2");
+                title.className = "post-title";
+                title.textContent = post.title || "";
+
+                article.appendChild(header);
+                article.appendChild(title);
+
+                var excerpt = excerptOf(post);
+
+                if (excerpt) {
+                    var p = document.createElement("p");
+                    p.className = "post-content";
+                    p.textContent = excerpt;
+                    article.appendChild(p);
+                }
+
+                var readMore = document.createElement("a");
+                readMore.className = "post-link-btn";
+                readMore.href = "post.html?id=" + encodeURIComponent(post.id);
+                readMore.innerHTML = '<i class="fa-solid fa-book-open"></i> <span>ادامه مطلب</span>';
+                article.appendChild(readMore);
+
+                return article;
+            }
+
+            function buildNewsCard(post) {
+                var card = document.createElement("a");
+                card.className = "news-card";
+                card.href = "post.html?id=" + encodeURIComponent(post.id);
+
+                var imgBox = document.createElement("div");
+                imgBox.className = "news-card-img";
+
+                if (/^https:\/\//i.test(String(post.imageUrl || ""))) {
+                    var img = document.createElement("img");
+                    img.alt = post.title || "";
+                    img.loading = "lazy";
+                    img.referrerPolicy = "no-referrer";
+                    img.addEventListener("error", function () {
+                        if (img.parentNode) img.parentNode.removeChild(img);
+                        imgBox.innerHTML = '<i class="fa-regular fa-newspaper"></i>';
+                    });
+                    img.src = post.imageUrl;
+                    imgBox.appendChild(img);
+                } else {
+                    imgBox.innerHTML = '<i class="fa-regular fa-newspaper"></i>';
+                }
+
+                var body = document.createElement("div");
+                body.className = "news-card-body";
+
+                var tag = document.createElement("span");
+                tag.className = "news-card-tag";
+                tag.textContent = post.category || typeLabel(post.type);
+
+                var title = document.createElement("div");
+                title.className = "news-card-title";
+                title.textContent = post.title || "";
+
+                var date = document.createElement("div");
+                date.className = "news-card-date";
+                date.textContent = formatDate(post.publishedAt);
+
+                body.appendChild(tag);
+                body.appendChild(title);
+                body.appendChild(date);
+                card.appendChild(imgBox);
+                card.appendChild(body);
+
+                return card;
+            }
+
+            function buildNewsSlider(items) {
+                var wrap = document.createElement("div");
+                wrap.className = "news-slider-wrap";
+
+                var head = document.createElement("div");
+                head.className = "news-slider-head";
+
+                var label = document.createElement("span");
+                label.textContent = "اخبار و مطالب قبلی";
+
+                var arrows = document.createElement("div");
+                arrows.className = "news-slider-arrows";
+
+                var btnNext = document.createElement("button");
+                btnNext.type = "button";
+                btnNext.className = "news-arrow";
+                btnNext.setAttribute("aria-label", "قبلی‌تر");
+                btnNext.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+
+                var btnPrev = document.createElement("button");
+                btnPrev.type = "button";
+                btnPrev.className = "news-arrow";
+                btnPrev.setAttribute("aria-label", "جدیدتر");
+                btnPrev.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+
+                arrows.appendChild(btnPrev);
+                arrows.appendChild(btnNext);
+                head.appendChild(label);
+                head.appendChild(arrows);
+
+                var slider = document.createElement("div");
+                slider.className = "news-slider";
+                items.forEach(function (post) {
+                    slider.appendChild(buildNewsCard(post));
+                });
+
+                function scrollByCards(dir) {
+                    var rtl = getComputedStyle(slider).direction === "rtl";
+                    var step = Math.max(240, slider.clientWidth * 0.8) * dir * (rtl ? -1 : 1);
+                    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                    slider.scrollBy({ left: step, behavior: reduce ? "auto" : "smooth" });
+                }
+
+                /* در RTL «جلوتر» یعنی به سمت چپ */
+                btnNext.addEventListener("click", function () { scrollByCards(1); });
+                btnPrev.addEventListener("click", function () { scrollByCards(-1); });
+
+                wrap.appendChild(head);
+                wrap.appendChild(slider);
+                return wrap;
+            }
+
+            Promise.all([fetchPosts("news"), fetchPosts("article")])
+                .then(function (results) {
+                    var posts = results[0].concat(results[1]);
+
+                    posts.sort(function (a, b) {
+                        var dateA = new Date(a.publishedAt || 0).getTime();
+                        var dateB = new Date(b.publishedAt || 0).getTime();
+                        return dateB - dateA;
+                    });
+
+                    posts = posts.slice(0, MAX_POSTS);
+
+                    if (!posts.length) return;
+
+                    var container = document.getElementById("latestPosts");
+                    var titleEl = document.getElementById("latestPostsTitle");
+
+                    /* جدیدترین مورد: کارت بزرگ شاخص */
+                    var featured = buildPostArticle(posts[0]);
+                    var badge = document.createElement("div");
+                    badge.className = "post-featured-badge";
+                    badge.innerHTML = '<i class="fa-solid fa-star"></i> <span>جدیدترین</span>';
+                    featured.insertBefore(badge, featured.firstChild);
+                    container.appendChild(featured);
+
+                    /* بقیه: اسلایدر افقی کارت‌های کوچک */
+                    if (posts.length > 1) {
+                        container.appendChild(buildNewsSlider(posts.slice(1)));
+                    }
+
+                    titleEl.hidden = false;
+                })
+                .catch(function (error) {
+                    console.error("Failed to load latest posts:", error);
+                });
+
+        })();
+
+    </script>
 
     <!-- Goftino -->
     <script type="text/javascript">
