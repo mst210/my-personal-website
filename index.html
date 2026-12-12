@@ -48,13 +48,13 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f172a'/%3E%3Cpath d='M50 20c-8 0-14 6-14 14v6h-8v10h8v8c0 8 6 14 14 14s14-6 14-14v-8h8V40h-8v-6c0-8-6-14-14-14z' fill='%2314b8a6'/%3E%3C/svg%3E">
 
     <!-- Vazirmatn Font CDN -->
-    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css"
+    <link href="/vendor/vazirmatn.css"
           rel="stylesheet"
           type="text/css">
 
     <!-- Font Awesome -->
     <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+          href="/vendor/fa.css">
 
     <!--
         Structured Data / Schema.org
@@ -97,1099 +97,200 @@
     </script>
 
     <style>
-
-        :root {
-            --primary-blue: #0284c7;
-            --dark-blue: #0f172a;
-            --accent-teal: #14b8a6;
-            --accent-gold: #f59e0b;
-            --gradient-primary: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
-            --bg-light: #f8fafc;
-            --text-dark: #1e293b;
-            --text-muted: #64748b;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Vazirmatn', Tahoma, sans-serif;
-            background: #0b1324;
-            background-attachment: fixed;
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            overflow-x: hidden;
-        }
-
-        /* Decorative background glow — gives the flat gradient real depth */
-        body::before,
-        body::after {
-            content: '';
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(90px);
-            z-index: -1;
-            pointer-events: none;
-        }
-
-        body::before {
-            width: 420px;
-            height: 420px;
-            top: -140px;
-            left: -120px;
-            background: rgba(2, 132, 199, 0.35);
-        }
-
-        body::after {
-            width: 380px;
-            height: 380px;
-            bottom: -160px;
-            right: -100px;
-            background: rgba(20, 184, 166, 0.25);
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(14px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* --- Header --- */
-
-        header {
-            background: rgba(15, 23, 42, 0.7);
-            backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            padding: 14px 24px;
-        }
-
-        header::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: -1px;
-            height: 2px;
-            background: var(--gradient-primary);
-            opacity: .6;
-        }
-
-        .header-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .doctor-info-right {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .doctor-info-right i {
-            font-size: 28px;
-            color: var(--accent-teal);
-        }
-
-        .doctor-title-box h1 {
-            font-size: 21px;
-            color: #ffffff;
-            font-weight: 800;
-            letter-spacing: -0.2px;
-        }
-
-        .doctor-title-box span {
-            font-size: 13px;
-            color: var(--accent-teal);
-            display: block;
-            margin-top: 3px;
-            font-weight: 600;
-        }
-
-        .doctor-avatar-left {
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            padding: 2px;
-            background: var(--gradient-primary);
-            object-fit: cover;
-            box-shadow: 0 0 22px rgba(20, 184, 166, 0.45);
-        }
-
-        /* --- Navigation --- */
-
-        /* ساعت و تاریخ به وقت ایران */
-        .iran-clock {
-            display: flex;
-            justify-content: center;
-            margin: 18px 10px 0;
-        }
-
-        .iran-clock-inner {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-            justify-content: center;
-            padding: 6px 10px;
-            color: #cbd5e1;
-            font-size: 14px;
-        }
-
-        .iran-clock-inner i {
-            color: var(--accent-teal);
-        }
-
-        #iran-time {
-            font-weight: 700;
-            color: #ffffff;
-            font-variant-numeric: tabular-nums;
-            direction: ltr;
-            min-width: 76px;
-            text-align: center;
-        }
-
-        .iran-clock-sep {
-            width: 1px;
-            height: 16px;
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        .iran-clock-note {
-            font-size: 11px;
-            color: #94a3b8;
-        }
-
-        @media (max-width: 600px) {
-            .iran-clock-inner {
-                font-size: 13px;
-                padding: 7px 14px;
-                gap: 8px;
-            }
-        }
-
-        .nav-links {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            margin: 20px 0;
-            flex-wrap: wrap;
-            padding: 0 10px;
-        }
-
-        .nav-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            color: #cbd5e1;
-            text-decoration: none;
-            padding: 10px 16px;
-            border-radius: 10px;
-            font-size: 13.5px;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            transition: all 0.25s ease;
-            animation: fadeInUp .5s ease-out both;
-        }
-
-        .nav-btn:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.25);
-            color: #fff;
-            transform: translateY(-2px);
-        }
-
-        .nav-btn-highlight {
-            background: var(--gradient-primary);
-            border-color: transparent;
-            color: #ffffff;
-            font-weight: 700;
-            box-shadow: 0 8px 20px rgba(20, 184, 166, 0.25);
-        }
-
-        .nav-btn-highlight:hover {
-            box-shadow: 0 10px 26px rgba(20, 184, 166, 0.4);
-            transform: translateY(-2px);
-        }
-
-        .nav-btn-panel {
-            background: rgba(2, 132, 199, 0.15);
-            border-color: rgba(56, 189, 248, 0.35);
-            color: #38bdf8;
-            font-weight: 700;
-        }
-
-        .nav-btn-panel:hover {
-            background: rgba(2, 132, 199, 0.28);
-        }
-
-        /* --- Ticker --- */
-
-        .iran-clock + .ticker-wrap {
-            margin-top: 12px;
-        }
-
-        .ticker-wrap {
-            max-width: 800px;
-            margin: 0 auto 20px auto;
-            padding: 0 20px;
-            width: 100%;
-        }
-
-        .ticker-box {
-            background: rgba(20, 184, 166, 0.12);
-            border: 1px solid rgba(20, 184, 166, 0.3);
-            border-radius: 12px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            padding: 10px 15px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-            animation: fadeInUp .5s ease-out both;
-        }
-
-        .ticker-content-container {
-            overflow: hidden;
-            white-space: nowrap;
-            width: 100%;
-        }
-
-        .ticker-text {
-            display: inline-block;
-            white-space: nowrap;
-            padding-right: 100%;
-            animation: marquee 14s linear infinite;
-            color: #38bdf8;
-            font-size: 14px;
-            font-weight: bold;
-        }
-
-        @keyframes marquee {
-            0% {
-                transform: translate3d(0, 0, 0);
-            }
-
-            100% {
-                transform: translate3d(100%, 0, 0);
-            }
-        }
-
-        .ticker-box:hover .ticker-text {
-            animation-play-state: paused;
-        }
-
-        /* --- Main Content --- */
-
-        main {
-            flex-grow: 1;
-            max-width: 800px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 0 20px 40px 20px;
-        }
-
-        .section-title {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            margin-top: 32px;
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border-bottom: none;
-            padding-bottom: 0;
-            padding-inline-start: 14px;
-            position: relative;
-        }
-
-        .section-title::before {
-            content: '';
-            position: absolute;
-            inset-inline-start: 0;
-            top: 1px;
-            bottom: 1px;
-            width: 4px;
-            border-radius: 4px;
-            background: var(--gradient-primary);
-        }
-
-        .section-title i {
-            color: var(--accent-teal);
-            font-size: 15px;
-        }
-
-        .section-title:first-of-type {
-            margin-top: 0;
-        }
-
-        .medical-post {
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 24px;
-            margin-bottom: 20px;
-            transition: all 0.3s ease;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-            position: relative;
-            overflow: hidden;
-            animation: fadeInUp .5s ease-out both;
-        }
-
-        .medical-post::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 3px;
-            background: var(--gradient-primary);
-            opacity: .7;
-        }
-
-        .medical-post:hover {
-            border-color: rgba(20, 184, 166, 0.4);
-            transform: translateY(-3px);
-            box-shadow: 0 16px 32px rgba(2, 132, 199, 0.18);
-        }
-
-        .post-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-        }
-
-        .post-tag {
-            background: rgba(20, 184, 166, 0.15);
-            color: #5eead4;
-            font-size: 11.5px;
-            font-weight: 700;
-            padding: 4px 11px;
-            border-radius: 999px;
-            border: 1px solid rgba(20, 184, 166, 0.35);
-        }
-
-        .post-date {
-            font-size: 12px;
-            color: #94a3b8;
-        }
-
-        .post-title {
-            font-size: 18px;
-            color: #ffffff;
-            font-weight: 700;
-            margin-bottom: 12px;
-            line-height: 1.5;
-        }
-
-        .post-content {
-            color: #cbd5e1;
-            font-size: 14px;
-            line-height: 1.8;
-            text-align: justify;
-        }
-
-        .post-link-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 15px;
-            background: var(--gradient-primary);
-            color: #ffffff;
-            text-decoration: none;
-            padding: 10px 18px;
-            border-radius: 10px;
-            font-size: 13px;
-            font-weight: 700;
-            transition: all 0.25s ease;
-            box-shadow: 0 8px 18px rgba(2, 132, 199, 0.25);
-        }
-
-        .post-link-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px rgba(2, 132, 199, 0.35);
-        }
-
-        .phone-link {
-            color: #38bdf8;
-            font-weight: bold;
-            text-decoration: none;
-            direction: ltr;
-            display: inline-block;
-            margin-top: 8px;
-            font-size: 16px;
-        }
-
-        /* --- Visitor Counter --- */
-
-        .visitor-counter-box {
-            max-width: 320px;
-            margin: 25px auto 15px auto;
-            background: rgba(15, 23, 42, 0.6);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            padding: 15px;
-            text-align: center;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        .counter-title {
-            font-size: 13px;
-            color: var(--accent-teal);
-            margin-bottom: 12px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-
-        .counter-widget {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 40px;
-        }
-
-        /* --- Footer --- */
-
-        footer {
-            text-align: center;
-            padding: 24px 20px;
-            font-size: 13px;
-            color: #64748b;
-            border-top: 1px solid rgba(255, 255, 255, 0.06);
-            margin-top: 20px;
-        }
-
-        /* --- Mobile --- */
-
-        @media (max-width: 600px) {
-
-            header {
-                padding: 10px 15px;
-            }
-
-            .doctor-title-box h1 {
-                font-size: 18px;
-            }
-
-            .doctor-title-box span {
-                font-size: 11px;
-            }
-
-            .doctor-avatar-left {
-                width: 50px;
-                height: 50px;
-            }
-
-            .doctor-info-right i {
-                font-size: 23px;
-            }
-
-            .nav-btn {
-                font-size: 13px;
-                padding: 9px 12px;
-            }
-
-            .medical-post {
-                padding: 18px;
-            }
-
-            .section-title {
-                font-size: 16px;
-            }
-        }
-
-
-        /* --- post cover image --- */
-        .post-cover {
-            margin: 0 0 16px;
-            border-radius: 12px;
-            overflow: hidden;
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .post-cover img {
-            display: block;
-            width: 100%;
-            height: auto;
-            max-height: 340px;
-            object-fit: cover;
-        }
-
-        /* --- خبر شاخص + اسلایدر افقی اخبار قبلی --- */
-        .post-featured-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            margin-bottom: 12px;
-            font-size: 12px;
-            font-weight: 700;
-            color: var(--accent-gold);
-        }
-
-        .news-slider-wrap {
-            margin: 4px 0 26px;
-        }
-
-        .news-slider-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            color: #cbd5e1;
-            font-size: 14px;
-            font-weight: 700;
-        }
-
-        .news-slider-arrows {
-            display: none;
-            gap: 8px;
-        }
-
-        @media (hover: hover) and (pointer: fine) {
-            .news-slider-arrows {
-                display: flex;
-            }
-        }
-
-        .news-arrow {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            background: rgba(255, 255, 255, 0.06);
-            color: #e2e8f0;
-            cursor: pointer;
-            font-family: inherit;
-            transition: background 0.2s ease, border-color 0.2s ease;
-        }
-
-        .news-arrow:hover {
-            background: rgba(20, 184, 166, 0.2);
-            border-color: rgba(20, 184, 166, 0.5);
-        }
-
-        .news-slider {
-            display: flex;
-            gap: 12px;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            -webkit-overflow-scrolling: touch;
-            padding: 4px 2px 14px;
-            scrollbar-width: none;
-        }
-
-        .news-slider::-webkit-scrollbar {
-            display: none;
-        }
-
-        .news-card {
-            flex: 0 0 72%;
-            max-width: 250px;
-            scroll-snap-align: start;
-            display: flex;
-            flex-direction: column;
-            text-decoration: none;
-            color: inherit;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 14px;
-            overflow: hidden;
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .news-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(20, 184, 166, 0.4);
-            box-shadow: 0 12px 24px rgba(2, 132, 199, 0.18);
-        }
-
-        .news-card-img {
-            aspect-ratio: 16 / 10;
-            background: linear-gradient(135deg, rgba(2, 132, 199, 0.35), rgba(20, 184, 166, 0.35));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(255, 255, 255, 0.55);
-            font-size: 26px;
-            overflow: hidden;
-        }
-
-        .news-card-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .news-card-body {
-            padding: 12px 14px 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            flex: 1;
-        }
-
-        .news-card-tag {
-            align-self: flex-start;
-            background: rgba(20, 184, 166, 0.15);
-            color: #5eead4;
-            font-size: 11px;
-            font-weight: 700;
-            padding: 3px 9px;
-            border-radius: 999px;
-            border: 1px solid rgba(20, 184, 166, 0.3);
-        }
-
-        .news-card-title {
-            font-size: 14.5px;
-            font-weight: 700;
-            color: #ffffff;
-            line-height: 1.7;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .news-card-date {
-            margin-top: auto;
-            font-size: 11.5px;
-            color: #94a3b8;
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .news-card, .news-card:hover {
-                transition: none;
-                transform: none;
-            }
-        }
-    </style>
+:root{--navy:#10233d;--red:#c81e36;--line:#dbe2ea;--muted:#526070}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'Vazirmatn',Tahoma,sans-serif;background:#f8fafc;color:var(--navy);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:40px 20px}
+.site-head{background:var(--navy);color:#fff}
+.bar{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.brand h1{font-size:18px;font-weight:800}
+.brand span{display:block;font-size:12px;color:#c6d3e6}
+.bar nav{display:flex;flex-wrap:wrap;gap:0 20px;font-size:14px}
+.bar nav a{min-height:44px;display:flex;align-items:center}
+.hero{max-width:1120px;margin:0 auto;padding:32px 20px 12px;display:flex;flex-wrap:wrap;gap:32px;align-items:center}
+.hero-text{flex:999 1 320px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}
+.hero h2{font-size:clamp(32px,6vw,48px);font-weight:900;line-height:1.5}
+.hero p{font-size:16px;line-height:2;color:#c6d3e6}
+.hero img{flex:1 1 240px;width:100%;max-width:320px;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:24px;margin:0 auto}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{min-height:50px;padding:0 24px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;border:2px solid transparent}
+.btn-red{background:var(--red);color:#fff}
+.btn-line{border-color:#fff}
+.btn-white{background:#fff;color:#8f1024}
+.iran-clock{display:flex;flex-wrap:wrap;gap:10px;font-size:13px;color:#c6d3e6}
+#iran-time{direction:ltr;font-variant-numeric:tabular-nums;color:#fff;font-weight:700}
+.ecg{display:block;width:100%;height:100px}
+.ecg path{stroke-dasharray:100;animation:draw 3s linear infinite}
+@keyframes draw{from{stroke-dashoffset:100}60%,to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.ecg path{animation:none}}
+.title{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.title h2{font-size:26px;font-weight:900}
+.title a{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--red)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:160px;background:#eef2f7;display:flex;align-items:center;justify-content:center;font-size:30px;color:#8aa3bd;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body strong{font-size:16px;line-height:1.8}
+.tag{font-size:12px;font-weight:700;color:var(--red)}
+.meta{font-size:12px;color:var(--muted)}
+.order{margin-top:auto;min-height:44px;border-radius:10px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.band{background:#eef2f7}
+.lead{line-height:2;color:var(--muted);margin-bottom:18px}
+.two{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.topic{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+.topic div{display:flex;flex-direction:column;gap:4px}
+.panel{background:var(--red);color:#fff;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
+.panel p{line-height:2}
+footer{background:var(--navy);color:#c6d3e6;padding:28px 20px;text-align:center;font-size:13px}
+</style>
 </head>
 
 <body>
-
-    <!-- Header -->
-    <header>
-        <div class="header-container">
-
-            <div class="doctor-info-right">
-
-                <i class="fa-solid fa-user-doctor"></i>
-
-                <div class="doctor-title-box">
-
-                    <h1 id="site-header-title">دکتر محمدصادق تاج</h1>
-
-                    <span id="site-header-subtitle">دانشجوی پزشکی</span>
-
-                </div>
-
-            </div>
-
-            <img
-                src="bg.jpg"
-                alt="دکتر محمدصادق تاج"
-                class="doctor-avatar-left"
-                loading="eager"
-                onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 150 150%22%3E%3Crect width=%22150%22 height=%22150%22 rx=%2275%22 fill=%22%230f172a%22/%3E%3Ccircle cx=%2275%22 cy=%2258%22 r=%2228%22 fill=%22%2314b8a6%22/%3E%3Cpath d=%22M25 138c0-30 22-46 50-46s50 16 50 46%22 fill=%22%2314b8a6%22/%3E%3C/svg%3E'"
-            >
-
-        </div>
-    </header>
-
-
-    <!-- ساعت و تاریخ ایران -->
-    <div class="iran-clock" id="iran-clock" hidden>
-        <div class="iran-clock-inner" role="timer" aria-label="ساعت و تاریخ به وقت ایران">
-            <i class="fa-regular fa-clock"></i>
-            <span id="iran-time">--:--:--</span>
-            <span class="iran-clock-sep"></span>
-            <span id="iran-date"></span>
-            <span class="iran-clock-note">به وقت ایران</span>
-        </div>
-    </div>
-
-    <!-- Ticker -->
-    <div class="ticker-wrap">
-
-        <div class="ticker-box">
-
-            <div class="ticker-content-container">
-
-                <div class="ticker-text" id="site-ticker">
-                    به وب‌سایت رسمی دکتر محمدصادق تاج خوش آمدید
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- Navigation -->
-    <nav class="nav-links" aria-label="منوی اصلی">
-
-        <a href="panel.html"
-           class="nav-btn nav-btn-panel">
-            <i class="fa-solid fa-user-gear"></i>
-            ورود / ثبت نام
-        </a>
-
-        <a href="products.html"
-           class="nav-btn nav-btn-highlight">
-            <i class="fa-solid fa-boxes-stacked"></i>
-            لیست محصولات پزشکی
-        </a>
-
-        <a href="forum.html"
-           class="nav-btn">
-            <i class="fa-solid fa-comments"></i>
-            تالار گفتگو
-        </a>
-
+<header class="site-head">
+  <div class="bar">
+    <div class="brand"><h1 id="site-header-title">محمدصادق تاج</h1><span id="site-header-subtitle">اخبار و محصولات پزشکی</span></div>
+    <nav aria-label="منوی اصلی">
+      <a href="#news">اخبار پزشکی</a>
+      <a href="products.html">محصولات</a>
+      <a href="forum.html">تالار گفتگو</a>
+      <a href="panel.html">پنل سفارش</a>
     </nav>
-
-
-
-
-    <!-- Main -->
-    <main>
-
-        <!-- Latest news & articles (filled from the API, hidden until there's something to show) -->
-        <div class="section-title" id="latestPostsTitle" hidden>
-            <i class="fa-solid fa-newspaper"></i>
-            <h2>آخرین اخبار و مطالب</h2>
-        </div>
-
-        <div id="latestPosts"></div>
-
-        <div class="section-title">
-
-            <i class="fa-solid fa-notes-medical"></i>
-
-            <h2>
-                اطلاعات و خدمات پزشکی
-            </h2>
-
-        </div>
-
-
-        <!-- Products -->
-        <article class="medical-post">
-
-            <div class="post-header">
-
-                <span class="post-tag" id="site-products-tag">
-                    تجهیزات و خدمات
-                </span>
-
-                <span class="post-date" id="site-products-badge">
-                    پشتیبانی
-                </span>
-
-            </div>
-
-            <h2 class="post-title" id="site-products-title">
-                فروش محصولات پزشکی
-            </h2>
-
-            <p class="post-content" id="site-products-body">
-                برای اطلاع از موجودی محصولات و قیمت روز،
-                می‌توانید از بخش محصولات پزشکی سایت بازدید کنید.
-            </p>
-
-            <a
-                href="products.html"
-                class="post-link-btn"
-            >
-                <i class="fa-solid fa-store"></i>
-                <span id="site-products-button-text">مشاهده کاتالوگ و محصولات</span>
-            </a>
-
-        </article>
-
-
-    <!-- Footer -->
-    <footer id="site-footer-text">
-
-        © کلیه حقوق برای دکتر محمدصادق تاج محفوظ است.
-
-    </footer>
-
-
-    <!-- Latest news & articles from the API -->
-    <script type="text/javascript">
-
-        (function () {
-
-            var API_BASE = "/api";
-            var MAX_POSTS = 7; /* ۱ خبر شاخص + ۶ کارت اسلایدر */
-
-            function formatDate(value) {
-                if (!value) return "";
-                try {
-                    return new Date(value).toLocaleDateString("fa-IR", {
-                        year: "numeric", month: "long", day: "numeric"
-                    });
-                } catch (e) {
-                    return "";
-                }
-            }
-
-            function typeLabel(type) {
-                return type === "news" ? "خبر" : "مطلب پزشکی";
-            }
-
-            function fetchPosts(type) {
-                return fetch(API_BASE + "/public/posts?type=" + encodeURIComponent(type))
-                    .then(function (response) {
-                        if (!response.ok) return { posts: [] };
-                        return response.json();
-                    })
-                    .then(function (result) {
-                        return (result && result.posts) || [];
-                    })
-                    .catch(function () {
-                        return [];
-                    });
-            }
-
-            function excerptOf(post) {
-                var text = (post.summary || "").trim();
-
-                if (!text) {
-                    var firstParagraph = String(post.body || "")
-                        .split(/\n\s*\n/)
-                        .map(function (part) { return part.trim(); })
-                        .filter(Boolean)[0] || "";
-                    text = firstParagraph;
-                }
-
-                var LIMIT = 160;
-                if (text.length > LIMIT) {
-                    text = text.slice(0, LIMIT).trim() + "…";
-                }
-
-                return text;
-            }
-
-            function buildPostArticle(post) {
-                var article = document.createElement("article");
-                article.className = "medical-post";
-
-                /* cover image (only https links; removed if it fails to load) */
-                if (/^https:\/\//i.test(String(post.imageUrl || ""))) {
-                    var cover = document.createElement("div");
-                    cover.className = "post-cover";
-
-                    var coverImg = document.createElement("img");
-                    coverImg.alt = post.title || "";
-                    coverImg.loading = "lazy";
-                    coverImg.referrerPolicy = "no-referrer";
-                    coverImg.addEventListener("error", function () {
-                        if (cover.parentNode) cover.parentNode.removeChild(cover);
-                    });
-                    coverImg.src = post.imageUrl;
-
-                    cover.appendChild(coverImg);
-                    article.appendChild(cover);
-                }
-
-                var header = document.createElement("div");
-                header.className = "post-header";
-
-                var tag = document.createElement("span");
-                tag.className = "post-tag";
-                tag.textContent = post.category || typeLabel(post.type);
-
-                var date = document.createElement("span");
-                date.className = "post-date";
-                date.textContent = formatDate(post.publishedAt);
-
-                header.appendChild(tag);
-                header.appendChild(date);
-
-                var title = document.createElement("h2");
-                title.className = "post-title";
-                title.textContent = post.title || "";
-
-                article.appendChild(header);
-                article.appendChild(title);
-
-                var excerpt = excerptOf(post);
-
-                if (excerpt) {
-                    var p = document.createElement("p");
-                    p.className = "post-content";
-                    p.textContent = excerpt;
-                    article.appendChild(p);
-                }
-
-                var readMore = document.createElement("a");
-                readMore.className = "post-link-btn";
-                readMore.href = "post.html?id=" + encodeURIComponent(post.id);
-                readMore.innerHTML = '<i class="fa-solid fa-book-open"></i> <span>ادامه مطلب</span>';
-                article.appendChild(readMore);
-
-                return article;
-            }
-
-            function buildNewsCard(post) {
-                var card = document.createElement("a");
-                card.className = "news-card";
-                card.href = "post.html?id=" + encodeURIComponent(post.id);
-
-                var imgBox = document.createElement("div");
-                imgBox.className = "news-card-img";
-
-                if (/^https:\/\//i.test(String(post.imageUrl || ""))) {
-                    var img = document.createElement("img");
-                    img.alt = post.title || "";
-                    img.loading = "lazy";
-                    img.referrerPolicy = "no-referrer";
-                    img.addEventListener("error", function () {
-                        if (img.parentNode) img.parentNode.removeChild(img);
-                        imgBox.innerHTML = '<i class="fa-regular fa-newspaper"></i>';
-                    });
-                    img.src = post.imageUrl;
-                    imgBox.appendChild(img);
-                } else {
-                    imgBox.innerHTML = '<i class="fa-regular fa-newspaper"></i>';
-                }
-
-                var body = document.createElement("div");
-                body.className = "news-card-body";
-
-                var tag = document.createElement("span");
-                tag.className = "news-card-tag";
-                tag.textContent = post.category || typeLabel(post.type);
-
-                var title = document.createElement("div");
-                title.className = "news-card-title";
-                title.textContent = post.title || "";
-
-                var date = document.createElement("div");
-                date.className = "news-card-date";
-                date.textContent = formatDate(post.publishedAt);
-
-                body.appendChild(tag);
-                body.appendChild(title);
-                body.appendChild(date);
-                card.appendChild(imgBox);
-                card.appendChild(body);
-
-                return card;
-            }
-
-            function buildNewsSlider(items) {
-                var wrap = document.createElement("div");
-                wrap.className = "news-slider-wrap";
-
-                var head = document.createElement("div");
-                head.className = "news-slider-head";
-
-                var label = document.createElement("span");
-                label.textContent = "اخبار و مطالب قبلی";
-
-                var arrows = document.createElement("div");
-                arrows.className = "news-slider-arrows";
-
-                var btnNext = document.createElement("button");
-                btnNext.type = "button";
-                btnNext.className = "news-arrow";
-                btnNext.setAttribute("aria-label", "قبلی‌تر");
-                btnNext.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
-
-                var btnPrev = document.createElement("button");
-                btnPrev.type = "button";
-                btnPrev.className = "news-arrow";
-                btnPrev.setAttribute("aria-label", "جدیدتر");
-                btnPrev.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
-
-                arrows.appendChild(btnPrev);
-                arrows.appendChild(btnNext);
-                head.appendChild(label);
-                head.appendChild(arrows);
-
-                var slider = document.createElement("div");
-                slider.className = "news-slider";
-                items.forEach(function (post) {
-                    slider.appendChild(buildNewsCard(post));
-                });
-
-                function scrollByCards(dir) {
-                    var rtl = getComputedStyle(slider).direction === "rtl";
-                    var step = Math.max(240, slider.clientWidth * 0.8) * dir * (rtl ? -1 : 1);
-                    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-                    slider.scrollBy({ left: step, behavior: reduce ? "auto" : "smooth" });
-                }
-
-                /* در RTL «جلوتر» یعنی به سمت چپ */
-                btnNext.addEventListener("click", function () { scrollByCards(1); });
-                btnPrev.addEventListener("click", function () { scrollByCards(-1); });
-
-                wrap.appendChild(head);
-                wrap.appendChild(slider);
-                return wrap;
-            }
-
-            Promise.all([fetchPosts("news"), fetchPosts("article")])
-                .then(function (results) {
-                    var posts = results[0].concat(results[1]);
-
-                    posts.sort(function (a, b) {
-                        var dateA = new Date(a.publishedAt || 0).getTime();
-                        var dateB = new Date(b.publishedAt || 0).getTime();
-                        return dateB - dateA;
-                    });
-
-                    posts = posts.slice(0, MAX_POSTS);
-
-                    if (!posts.length) return;
-
-                    var container = document.getElementById("latestPosts");
-                    var titleEl = document.getElementById("latestPostsTitle");
-
-                    /* جدیدترین مورد: کارت بزرگ شاخص */
-                    var featured = buildPostArticle(posts[0]);
-                    var badge = document.createElement("div");
-                    badge.className = "post-featured-badge";
-                    badge.innerHTML = '<i class="fa-solid fa-star"></i> <span>جدیدترین</span>';
-                    featured.insertBefore(badge, featured.firstChild);
-                    container.appendChild(featured);
-
-                    /* بقیه: اسلایدر افقی کارت‌های کوچک */
-                    if (posts.length > 1) {
-                        container.appendChild(buildNewsSlider(posts.slice(1)));
-                    }
-
-                    titleEl.hidden = false;
-                })
-                .catch(function (error) {
-                    console.error("Failed to load latest posts:", error);
-                });
-
-        })();
-
-    </script>
+  </div>
+  <div class="hero">
+    <div class="hero-text">
+      <h2>سلامت شما،<br>ضربان کار ماست</h2>
+      <p id="site-ticker">به وب‌سایت رسمی محمدصادق تاج خوش آمدید</p>
+      <div class="actions">
+        <a class="btn btn-red" href="products.html">ثبت سفارش</a>
+        <a class="btn btn-line" href="forum.html">ورود به تالار</a>
+      </div>
+      <div class="iran-clock" id="iran-clock" hidden><span id="iran-time">--:--:--</span><span id="iran-date"></span><span>به وقت ایران</span></div>
+    </div>
+    <img src="bg.jpg" alt="محمدصادق تاج">
+  </div>
+  <svg class="ecg" aria-hidden="true" viewBox="0 0 1280 110" preserveAspectRatio="xMidYMid slice"><path pathLength="100" d="M0 60H470L495 42L520 60H565L590 105L625 6L660 92L685 60H750Q780 28 815 60H1280" fill="none" stroke="#ff4d63" stroke-width="4" stroke-linejoin="round"/></svg>
+</header>
+
+<main>
+  <section class="wrap" id="news" aria-labelledby="newsH">
+    <div class="title"><h2 id="newsH">اخبار روز پزشکی</h2></div>
+    <p class="lead" id="newsStatus">در حال دریافت خبرها…</p>
+    <div class="grid" id="latestPosts"></div>
+  </section>
+
+  <div class="band">
+    <section class="wrap">
+      <div class="title"><h2 id="site-products-title">محصولات پزشکی</h2><a href="products.html"><span id="site-products-button-text">همه محصولات</span>&nbsp;←</a></div>
+      <p class="lead" id="site-products-body">برای اطلاع از موجودی محصولات و قیمت روز، از بخش محصولات پزشکی سایت بازدید کنید.</p>
+      <div class="grid small" id="homeProducts"></div>
+    </section>
+  </div>
+
+  <section class="wrap">
+    <div class="two">
+      <div>
+        <div class="title"><h2>تالار گفتگو</h2><a href="forum.html">همه گفتگوها ←</a></div>
+        <p class="lead" id="forumStatus">پرسش‌ها و گفتگوها را در تالار ببینید.</p>
+        <div id="homeForum"></div>
+      </div>
+      <div class="panel">
+        <h2>پنل سفارش‌ها</h2>
+        <p>وارد شوید و سفارش‌های خود را پیگیری کنید.</p>
+        <a class="btn btn-white" href="panel.html">ورود / ثبت نام</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer-text">© کلیه حقوق برای محمدصادق تاج محفوظ است.</footer>
+
+<script>
+(function () {
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  }
+  function getList(url, key) {
+    return fetch(url)
+      .then(function (r) { return r.ok ? r.json() : {}; })
+      .then(function (d) { return (d && d[key]) || []; })
+      .catch(function () { return []; });
+  }
+  function date(v) {
+    return v ? new Date(v).toLocaleDateString("fa-IR", { year: "numeric", month: "long", day: "numeric" }) : "";
+  }
+  function picture(url, alt) {
+    var box = el("div", "pic");
+    box.innerHTML = '<i class="fa-solid fa-heart-pulse"></i>';
+    if (/^https:\/\//i.test(String(url || ""))) {
+      var img = el("img");
+      img.alt = alt || "";
+      img.loading = "lazy";
+      img.referrerPolicy = "no-referrer";
+      img.onload = function () { box.innerHTML = ""; box.appendChild(img); };
+      img.loading = "eager";
+      img.src = url;
+    }
+    return box;
+  }
+
+  Promise.all([getList("/api/public/posts?type=news", "posts"), getList("/api/public/posts?type=article", "posts")]).then(function (r) {
+    var posts = r[0].concat(r[1]).sort(function (a, b) {
+      return new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0);
+    }).slice(0, 6);
+    var status = document.getElementById("newsStatus");
+    if (!posts.length) { status.textContent = "هنوز خبری منتشر نشده است."; return; }
+    status.hidden = true;
+    posts.forEach(function (p) {
+      var card = el("a", "card");
+      card.href = "post.html?id=" + encodeURIComponent(p.id);
+      var body = el("div", "body");
+      body.appendChild(el("span", "tag", p.category || (p.type === "news" ? "خبر" : "مطلب پزشکی")));
+      body.appendChild(el("strong", "", p.title || ""));
+      body.appendChild(el("span", "meta", date(p.publishedAt)));
+      card.appendChild(picture(p.imageUrl, p.title));
+      card.appendChild(body);
+      document.getElementById("latestPosts").appendChild(card);
+    });
+  });
+
+  getList("/api/public/products", "products").then(function (products) {
+    products.slice(0, 4).forEach(function (p) {
+      var card = el("a", "card");
+      card.href = "products.html";
+      var body = el("div", "body");
+      body.appendChild(el("strong", "", p.title || "محصول پزشکی"));
+      if (typeof p.price === "number" && p.price > 0) body.appendChild(el("span", "meta", p.price.toLocaleString("fa-IR") + " تومان"));
+      body.appendChild(el("span", "order", "مشاهده و سفارش"));
+      card.appendChild(picture(p.imageUrl, p.title));
+      card.appendChild(body);
+      document.getElementById("homeProducts").appendChild(card);
+    });
+  });
+
+  getList("/api/public/forum", "questions").then(function (list) {
+    if (!list.length) return;
+    document.getElementById("forumStatus").hidden = true;
+    list.slice().sort(function (a, b) { return new Date(b.createdAt || 0) - new Date(a.createdAt || 0); }).slice(0, 3).forEach(function (q) {
+      var row = el("a", "topic");
+      row.href = "forum.html?id=" + encodeURIComponent(q.id);
+      var text = el("div");
+      text.appendChild(el("strong", "", q.title || ""));
+      text.appendChild(el("span", "meta", (q.answerCount || 0).toLocaleString("fa-IR") + " پاسخ · " + date(q.createdAt)));
+      row.appendChild(text);
+      row.appendChild(el("span", "tag", "←"));
+      document.getElementById("homeForum").appendChild(row);
+    });
+  });
+})();
+</script>
 
     <!-- Goftino -->
     <script type="text/javascript">
